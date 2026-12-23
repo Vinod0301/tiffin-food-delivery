@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: tiffin-portfolio
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: TIFFIN_RENDER
+        value: "1"
+      - key: DEBUG
+        value: "0"
+      - key: SECRET_KEY
+        sync: false
+      - key: MYSQL_DB
+        sync: false
+      - key: MYSQL_HOST
+        sync: false
+      - key: MYSQL_PORT
+        value: "4000"
+      - key: MYSQL_USER
+        sync: false
+      - key: MYSQL_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: BOOTSTRAP_OWNER_PASSWORD
+        sync: false

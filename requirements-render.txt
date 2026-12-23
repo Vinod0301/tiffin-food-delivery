@@ -1,0 +1,3 @@
+-r requirements.txt
+# Matches Django 5.2, using PingCAP's TiDB-aware database backend.
+django-tidb>=5.2,<5.3
